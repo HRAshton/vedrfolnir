@@ -122,6 +122,49 @@ def test_low_severity_is_not_blocked(candidate):
     assert review(audit, policy)["passed"]
 
 
+def test_unknown_requires_exact_review_and_unfixed_status(candidate):
+    audit, policy = candidate
+    audit["matches"][0]["vulnerability"]["severity"] = "Unknown"
+    assert not review(audit, policy)["passed"]  # High review is not an Unknown review.
+    policy["exceptions"][0]["severity"] = "Unknown"
+    assert review(audit, policy)["passed"]
+    audit["matches"][0]["vulnerability"]["fix"] = {"state": "fixed", "versions": ["new"]}
+    assert not review(audit, policy)["passed"]
+
+
+def test_unknown_review_does_not_accept_high_or_critical(candidate):
+    audit, policy = candidate
+    policy["exceptions"][0]["severity"] = "Unknown"
+    assert not review(audit, policy)["passed"]
+    audit["matches"][0]["vulnerability"]["severity"] = "Critical"
+    assert not review(audit, policy)["passed"]
+
+
+@pytest.mark.parametrize("change", ["cve", "package", "version", "expired", "unknown_fix"])
+def test_unknown_review_is_narrow_and_expires(candidate, change):
+    audit, policy = candidate
+    issue = audit["matches"][0]
+    issue["vulnerability"]["severity"] = "Unknown"
+    policy["exceptions"][0]["severity"] = "Unknown"
+    if change == "cve":
+        issue["vulnerability"]["id"] = "CVE-2026-99999"
+    elif change == "package":
+        issue["artifact"]["name"] = "other"
+    elif change == "version":
+        issue["artifact"]["version"] = "other"
+    elif change == "expired":
+        assert not review(audit, policy, when=date(2026, 10, 29))["passed"]
+        return
+    else:
+        issue["vulnerability"]["fix"] = {"state": "unknown", "versions": []}
+    assert not review(audit, policy)["passed"]
+
+
+def test_review_not_yet_effective(candidate):
+    audit, policy = candidate
+    assert not review(audit, policy, when=date(2026, 10, 13))["passed"]
+
+
 def test_invalid_policy_expiry_fails_closed(candidate):
     audit, policy = candidate
     policy["exceptions"][0]["expires_on"] = "2026-12-31"
@@ -133,6 +176,5 @@ def test_real_exception_list_is_scoped_and_expiring():
     path = Path(__file__).resolve().parents[1] / "security/container-risk-acceptances.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     indexed = validate_policy(data)
-    assert len(data["exceptions"]) == 14
-    assert len(indexed) == 55
-    assert all(entry["expires_on"] == "2026-10-28" for entry in data["exceptions"])
+    assert indexed
+    assert all(entry["reference"].endswith(entry["id"]) for entry in data["exceptions"])

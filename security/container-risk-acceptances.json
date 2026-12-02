@@ -7,17 +7,6 @@
   "scope": "Nonroot (UID 10001), single-worker demo/CSV Python HTTP API without privileged mount or ACL operations.",
   "exceptions": [
     {
-      "id": "CVE-2026-82560",
-      "severity": "High",
-      "packages": {
-        "perl-base": "5.40.1-6+deb13u1"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Perl POD formatter requires untrusted POD input; this Python service does not format Perl documentation.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-82560"
-    },
-    {
       "id": "CVE-2025-69720",
       "severity": "High",
       "packages": {
@@ -26,69 +15,10 @@
         "ncurses-base": "6.5+20250216-2",
         "ncurses-bin": "6.5+20250216-2"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
       "rationale": "Affected ncurses infocmp utility is not invoked by the HTTP API or normal service startup.",
       "reference": "https://security-tracker.debian.org/tracker/CVE-2025-69720"
-    },
-    {
-      "id": "CVE-2026-9538",
-      "severity": "High",
-      "packages": {
-        "perl-base": "5.40.1-6+deb13u1"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Perl Archive::Tar requires processing a crafted tar archive; the API does not invoke Perl to extract archives.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-9538"
-    },
-    {
-      "id": "CVE-2026-5435",
-      "severity": "High",
-      "packages": {
-        "libc-bin": "2.41-12+deb13u4",
-        "libc6": "2.41-12+deb13u4"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Deprecated glibc DNS TSIG print functions are not used by API paths; Debian tracks this as no-DSA/minor.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-5435"
-    },
-    {
-      "id": "CVE-2026-85091",
-      "severity": "High",
-      "packages": {
-        "zlib1g": "1:1.3.dfsg+really1.3.1-1+b1"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Specific gzprintf/gzvprintf-after-nonblocking-gzwrite stall is not exposed by the API; review promptly if native input paths change.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-85091"
-    },
-    {
-      "id": "CVE-2026-95619",
-      "severity": "High",
-      "packages": {
-        "gcc-14-base": "14.2.0-19",
-        "libgcc-s1": "14.2.0-19",
-        "libstdc++6": "14.2.0-19"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "libstdc++ aligned new large allocation path has no known direct trigger through this API; reassess native libraries.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-95619"
-    },
-    {
-      "id": "CVE-2026-19499",
-      "severity": "High",
-      "packages": {
-        "libc-bin": "2.41-12+deb13u4",
-        "libc6": "2.41-12+deb13u4"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "glibc right-justified strfmon monetary formatting is not called by this ETA service; Debian lists it no-DSA/minor.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-19499"
     },
     {
       "id": "CVE-2026-102010",
@@ -98,10 +28,154 @@
         "libgcc-s1": "14.2.0-19",
         "libstdc++6": "14.2.0-19"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
       "rationale": "Affected libstdc++ priority queue erase_if path has no known externally triggered use in the service.",
       "reference": "https://security-tracker.debian.org/tracker/CVE-2026-102010"
+    },
+    {
+      "id": "CVE-2026-107493",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The affected PEM API requires an application-supplied preexisting X509_INFO stack; no such use is documented for the service.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-107493"
+    },
+    {
+      "id": "CVE-2026-107494",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "This requires an OpenSSL QUIC peer; the Uvicorn HTTP service does not configure OpenSSL QUIC.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-107494"
+    },
+    {
+      "id": "CVE-2026-107496",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The service does not use CMS encryption with attacker-supplied EC recipient certificates in its documented operations.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-107496"
+    },
+    {
+      "id": "CVE-2026-119373",
+      "severity": "High",
+      "packages": {
+        "libsqlite3-0": "3.46.1-7+deb13u2"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The affected SQLite FTS5 detail-none prefix-query path is not used by documented service queries; reassess if FTS is added.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-119373"
+    },
+    {
+      "id": "CVE-2026-119374",
+      "severity": "High",
+      "packages": {
+        "libsqlite3-0": "3.46.1-7+deb13u2"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The vulnerable FTS5 secure-delete path requires a crafted SQLite database; service does not document importing untrusted databases.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-119374"
+    },
+    {
+      "id": "CVE-2026-119379",
+      "severity": "High",
+      "packages": {
+        "libsqlite3-0": "3.46.1-7+deb13u2"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "SQLite changeset application is not used by the service's documented SQLAlchemy database operations; reassess if importing changesets.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-119379"
+    },
+    {
+      "id": "CVE-2026-120666",
+      "severity": "Unknown",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "AES-SIV AAD after plaintext is not used by documented service paths; scanner severity is unknown and Debian still tracks it.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-120666"
+    },
+    {
+      "id": "CVE-2026-121482",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The service does not verify untrusted CMS SignedData with CRL checking enabled in documented operations.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-121482"
+    },
+    {
+      "id": "CVE-2026-124709",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "QUIC server stream rejection requires OpenSSL QUIC; this HTTP service uses Uvicorn, not an OpenSSL QUIC server.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-124709"
+    },
+    {
+      "id": "CVE-2026-40558",
+      "severity": "Unknown",
+      "packages": {
+        "perl-base": "5.40.1-6+deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The API does not invoke Perl Net::FTP or connect to FTP servers in documented service paths; Debian rates this a minor no-DSA issue.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-40558"
+    },
+    {
+      "id": "CVE-2026-54369",
+      "severity": "High",
+      "packages": {
+        "libacl1": "2.3.2-2+b1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "Requires privileged libacl pathname operations over attacker-controlled symlinks; service is nonroot and does not modify ACLs.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-54369"
+    },
+    {
+      "id": "CVE-2026-54370",
+      "severity": "High",
+      "packages": {
+        "libacl1": "2.3.2-2+b1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "Requires privileged ACL utilities and attacker-controlled symlink races; the service does not run those utilities.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-54370"
     },
     {
       "id": "CVE-2026-76642",
@@ -117,8 +191,8 @@
         "mount": "2.41.5-0+deb13u1",
         "util-linux": "2.41.5-0+deb13u1"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
       "rationale": "Requires privileged mount helpers or hooks; service runs UID 10001 without host mount privileges.",
       "reference": "https://security-tracker.debian.org/tracker/CVE-2026-76642"
     },
@@ -136,40 +210,10 @@
         "mount": "2.41.5-0+deb13u1",
         "util-linux": "2.41.5-0+deb13u1"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
       "rationale": "Requires privileged nsenter --join-cgroup; nonroot runtime does not execute nsenter or manage host cgroups.",
       "reference": "https://security-tracker.debian.org/tracker/CVE-2026-78408"
-    },
-    {
-      "id": "CVE-2026-78410",
-      "severity": "High",
-      "packages": {
-        "bsdutils": "1:2.41.5-0+deb13u1",
-        "libblkid1": "2.41.5-0+deb13u1",
-        "liblastlog2-2": "2.41.5-0+deb13u1",
-        "libmount1": "2.41.5-0+deb13u1",
-        "libsmartcols1": "2.41.5-0+deb13u1",
-        "libuuid1": "2.41.5-0+deb13u1",
-        "login": "1:4.16.0-2+really2.41.5-0+deb13u1",
-        "mount": "2.41.5-0+deb13u1",
-        "util-linux": "2.41.5-0+deb13u1"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Requires privileged SUID mount operations and an attacker-writable fstab bind source; service performs no mounts.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
-    },
-    {
-      "id": "CVE-2026-54369",
-      "severity": "High",
-      "packages": {
-        "libacl1": "2.3.2-2+b1"
-      },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Requires privileged libacl pathname operations over attacker-controlled symlinks; service is nonroot and does not modify ACLs.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-54369"
     },
     {
       "id": "CVE-2026-78409",
@@ -185,21 +229,128 @@
         "mount": "2.41.5-0+deb13u1",
         "util-linux": "2.41.5-0+deb13u1"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
       "rationale": "Requires privileged fstab X-mount.subdir operations; service lacks host mount privileges and does not invoke mount.",
       "reference": "https://security-tracker.debian.org/tracker/CVE-2026-78409"
     },
     {
-      "id": "CVE-2026-54370",
+      "id": "CVE-2026-78410",
       "severity": "High",
       "packages": {
-        "libacl1": "2.3.2-2+b1"
+        "bsdutils": "1:2.41.5-0+deb13u1",
+        "libblkid1": "2.41.5-0+deb13u1",
+        "liblastlog2-2": "2.41.5-0+deb13u1",
+        "libmount1": "2.41.5-0+deb13u1",
+        "libsmartcols1": "2.41.5-0+deb13u1",
+        "libuuid1": "2.41.5-0+deb13u1",
+        "login": "1:4.16.0-2+really2.41.5-0+deb13u1",
+        "mount": "2.41.5-0+deb13u1",
+        "util-linux": "2.41.5-0+deb13u1"
       },
-      "reviewed_on": "2026-10-14",
-      "expires_on": "2026-10-28",
-      "rationale": "Requires privileged ACL utilities and attacker-controlled symlink races; the service does not run those utilities.",
-      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-54370"
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "Requires privileged SUID mount operations and an attacker-writable fstab bind source; service performs no mounts.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+    },
+    {
+      "id": "CVE-2026-82560",
+      "severity": "High",
+      "packages": {
+        "perl-base": "5.40.1-6+deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "Perl POD formatter requires untrusted POD input; this Python service does not format Perl documentation.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-82560"
+    },
+    {
+      "id": "CVE-2026-84243",
+      "severity": "High",
+      "packages": {
+        "libc-bin": "2.41-12+deb13u5",
+        "libc6": "2.41-12+deb13u5"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The container does not expose locale environment configuration to API callers; reassess if untrusted users can set LANGUAGE and place catalogs.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-84243"
+    },
+    {
+      "id": "CVE-2026-84786",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The service does not configure OpenSSL DANE or TLSA verification in documented client paths.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-84786"
+    },
+    {
+      "id": "CVE-2026-88823",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The AES-GCM-SIV fragmented AAD API is not used by the service's documented HTTP and database operations.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-88823"
+    },
+    {
+      "id": "CVE-2026-9538",
+      "severity": "High",
+      "packages": {
+        "perl-base": "5.40.1-6+deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "Perl Archive::Tar requires processing a crafted tar archive; the API does not invoke Perl to extract archives.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-9538"
+    },
+    {
+      "id": "CVE-2026-95619",
+      "severity": "High",
+      "packages": {
+        "gcc-14-base": "14.2.0-19",
+        "libgcc-s1": "14.2.0-19",
+        "libstdc++6": "14.2.0-19"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "libstdc++ aligned new large allocation path has no known direct trigger through this API; reassess native libraries.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-95619"
+    },
+    {
+      "id": "CVE-2026-95691",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The affected path is OpenSSL QUIC frame processing; this service does not configure a QUIC peer.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-95691"
+    },
+    {
+      "id": "CVE-2026-95692",
+      "severity": "High",
+      "packages": {
+        "libssl3t64": "3.5.9-1~deb13u1",
+        "openssl": "3.5.9-1~deb13u1",
+        "openssl-provider-legacy": "3.5.9-1~deb13u1"
+      },
+      "reviewed_on": "2026-12-02",
+      "expires_on": "2026-12-16",
+      "rationale": "The AES-GCM-SIV nonstandard nonce path is not used by the service's documented HTTP and database operations.",
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-95692"
     }
   ]
 }
