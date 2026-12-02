@@ -26,8 +26,8 @@ def validate_policy(policy):
     for entry in entries:
         if not isinstance(entry, dict) or not CVE.fullmatch(str(entry.get("id", ""))):
             raise ValueError("Missing or invalid CVE ID")
-        if entry.get("severity") != "High":
-            raise ValueError("Exceptions may accept only reviewed High findings")
+        if entry.get("severity") not in {"High", "Unknown"}:
+            raise ValueError("Exceptions may accept only reviewed High or Unknown findings")
         rationale = entry.get("rationale")
         if not isinstance(rationale, str) or len(rationale.strip()) < 40:
             raise ValueError("Risk acceptance needs a specific rationale")
@@ -76,9 +76,9 @@ def evaluate(audit, policy, today=None):
         if not isinstance(vuln, dict) or not isinstance(artifact, dict):
             raise ValueError("Incomplete Grype vulnerability/artifact fields")
         severity = vuln.get("severity", "").lower()
-        if severity not in SEVERITIES:
+        if severity not in SEVERITIES and severity != "unknown":
             raise ValueError("Unknown scanner severity: " + repr(severity))
-        if SEVERITIES[severity] < SEVERITIES["high"]:
+        if severity != "unknown" and SEVERITIES[severity] < SEVERITIES["high"]:
             continue
         issue = {
             "id": vuln.get("id"), "severity": vuln.get("severity"),
@@ -91,8 +91,10 @@ def evaluate(audit, policy, today=None):
                   and fix.get("state") in NO_FIX
                   and isinstance(fix.get("versions"), list)
                   and not fix["versions"])
-        if (severity == "high" and entry and no_fix
-                and today <= date.fromisoformat(entry["expires_on"])):
+        if (severity in {"high", "unknown"} and entry and no_fix
+                and severity == entry["severity"].lower()
+                and date.fromisoformat(entry["reviewed_on"]) <= today
+                <= date.fromisoformat(entry["expires_on"])):
             accepted.append({**issue, "expires_on": entry["expires_on"],
                              "rationale": entry["rationale"]})
         else:
